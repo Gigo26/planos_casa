@@ -39,7 +39,7 @@ export const Floors3D: React.FC<Floors3DProps> = ({ selection, onSelect }) => {
       </mesh>
 
       {/* Pisos diferenciados por ambiente */}
-      {ROOMS.map((room) => {
+      {ROOMS.map((room, roomIdx) => {
         const isSelected = selection?.kind === 'room' && selection.id === room.id;
         const isHovered = hoveredId === room.id;
         const cx = room.x + room.width / 2;
@@ -56,7 +56,7 @@ export const Floors3D: React.FC<Floors3DProps> = ({ selection, onSelect }) => {
         return (
           <group key={room.id}>
             <mesh
-              position={toThree(cx, cy, 0.01)}
+              position={toThree(cx, cy, 0.01 + roomIdx * 0.001)}
               receiveShadow
               onClick={(e) => {
                 e.stopPropagation();

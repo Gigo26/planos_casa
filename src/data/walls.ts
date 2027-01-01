@@ -6,36 +6,24 @@ const TE = SITE_CONFIG.exteriorWallThickness; // 0.15 m
 const TI = SITE_CONFIG.interiorWallThickness; // 0.12 m
 
 /**
- * Muros definidos por su línea de eje (centerline) con espesores reales.
- * Todos los muros perimetrales quedan estrictamente dentro de [0..6.00] × [0..15.00].
- *
- * Referencias clave de ejes:
- * - X perimetral izq: 0.075 (ocupa 0.00..0.15)
- * - X perimetral der: 5.925 (ocupa 5.85..6.00)
- * - Y fachada: 0.075 (ocupa 0.00..0.15)
- * - Y fondo: 14.925 (ocupa 14.85..15.00)
- * - X cochera/galería: 3.075 (ocupa 3.00..3.15, t=0.15)
- * - Y fondo cochera: 5.775 (ocupa 5.70..5.85, t=0.15)
- * - X galería/escalera: 4.84 (ocupa 4.78..4.90, t=0.12)
- * - Y división social/privada: 9.06 (ocupa 9.00..9.12, t=0.12)
- * - X pasadizo/dorm2: 1.21 (ocupa 1.15..1.27, t=0.12)
- * - X dorms/franja der: 3.89 (ocupa 3.83..3.95, t=0.12)
- * - Y baño común/patio: 10.58 (ocupa 10.52..10.64, t=0.12)
- * - Y dorm2/dorm principal: 11.71 (ocupa 11.65..11.77, t=0.12)
- * - Y patio/baño privado: 12.74 (ocupa 12.68..12.80, t=0.12)
+ * Muros perimetrales (6.00 × 15.00 m) + Bloque posterior rectangular:
+ * - Cuarto Pequeño (fondo izq): X=0.15..2.75, Y=12.35..14.85
+ * - Patio Pequeño (izq-centro): X=0.15..2.75, Y=9.28..12.23
+ * - Baño Común Completo (der-medio): X=2.87..5.85, Y=9.28..10.58
+ * - Cuarto Grande (fondo der): X=2.87..5.85, Y=10.70..14.85
  */
 export const WALLS: WallDef[] = [
-  // === PERÍMETRO (MEDIANEROS + FACHADA) ===
+  // === PERÍMETRO (6.00 × 15.00 m) ===
   {
     id: 'w-facade',
-    label: 'Muro Fachada Principal (Y=0.00)',
+    label: 'Muro Frontal / Fachada (Y=0.00)',
     group: 'facade',
     x1: 0.0,
     y1: 0.075,
     x2: 6.0,
     y2: 0.075,
     thickness: TE,
-    height: SITE_CONFIG.floorToFloor + SITE_CONFIG.parapetHeight,
+    height: H,
     color: '#ece8e1',
   },
   {
@@ -75,151 +63,101 @@ export const WALLS: WallDef[] = [
     color: '#f3f1ed',
   },
 
-  // === COCHERA ===
-  {
-    id: 'w-garage-side',
-    label: 'Muro Divisorio Cochera / Galería',
-    group: 'garage',
-    x1: 3.075,
-    y1: 0.15,
-    x2: 3.075,
-    y2: 5.85,
-    thickness: TE,
-    height: H,
-    color: '#f5f3ef',
-  },
+  // === MURO TRANSVERSAL DETRÁS DE COCHERA (Y=6.225 -> 6.00 m INTERNOS) CON PUERTA DIRECTA AL COMEDOR ===
   {
     id: 'w-garage-back',
-    label: 'Muro Posterior Cochera / Sala (con ventana alta)',
+    label: 'Muro Divisorio Cochera / Sala-Comedor-Cocina (6.00 m internos)',
     group: 'garage',
     x1: 0.15,
-    y1: 5.775,
-    x2: 3.0,
-    y2: 5.775,
+    y1: 6.225,
+    x2: 5.85,
+    y2: 6.225,
     thickness: TE,
     height: H,
     color: '#f5f3ef',
   },
 
-  // === ESCALERA ABIERTA (SOLO PASAMANO) + CERRAMIENTO DE BAÑO BAJO TRAMO ALTO (AL RAS DE COCHERA Y=5.85) ===
+  // === BLOQUE POSTERIOR: CUARTOS + PATIO PEQUEÑO + BAÑO COMÚN ===
   {
-    id: 'w-understair-side',
-    label: 'Tabique Lateral Baño bajo Escalera',
-    group: 'stair',
-    x1: 4.84,
-    y1: 4.23,
-    x2: 4.84,
-    y2: 5.85,
-    thickness: TI,
-    height: 2.15,
-    color: '#f5f3ef',
-  },
-  {
-    id: 'w-understair-front',
-    label: 'Tabique Frontal Baño bajo Escalera',
-    group: 'stair',
-    x1: 4.84,
-    y1: 4.17,
-    x2: 5.85,
-    y2: 4.17,
-    thickness: TI,
-    height: 1.55,
-    color: '#f5f3ef',
-  },
-  {
-    id: 'w-understair-back',
-    label: 'Tabique Posterior Baño bajo Escalera / Cocina',
-    group: 'stair',
-    x1: 4.84,
-    y1: 5.79,
-    x2: 5.85,
-    y2: 5.79,
-    thickness: TI,
-    height: H,
-    color: '#f5f3ef',
-  },
-  {
-    id: 'w-hall-social',
-    label: 'Tabique de Ingreso a Sala / Comedor / Cocina',
+    id: 'w-rear-center',
+    label: 'Muro Central Posterior (Patio/Cuarto Peq. ↔ Baño/Cuarto Grande)',
     group: 'interior',
-    x1: 3.15,
-    y1: 5.79,
-    x2: 4.84,
-    y2: 5.79,
-    thickness: TI,
-    height: H,
-    color: '#f5f3ef',
-  },
-
-  // === ZONA PRIVADA (DIVISIÓN SOCIAL-PRIVADA Y AMBIENTES) ===
-  {
-    id: 'w-social-private',
-    label: 'Muro Divisorio Zona Social / Privada',
-    group: 'interior',
-    x1: 1.15,
-    y1: 9.06,
-    x2: 5.85,
-    y2: 9.06,
-    thickness: TI,
-    height: H,
-    color: '#f5f3ef',
-  },
-  {
-    id: 'w-hall-dorm2',
-    label: 'Tabique Pasadizo / Dormitorio 2',
-    group: 'interior',
-    x1: 1.21,
-    y1: 9.12,
-    x2: 1.21,
-    y2: 11.77,
-    thickness: TI,
-    height: H,
-    color: '#f5f3ef',
-  },
-  {
-    id: 'w-dorms-service',
-    label: 'Tabique Dormitorios / Servicios y Patio de Luz',
-    group: 'interior',
-    x1: 3.89,
-    y1: 9.12,
-    x2: 3.89,
+    x1: 2.36,
+    y1: 9.22,
+    x2: 2.36,
     y2: 14.85,
     thickness: TI,
     height: H,
     color: '#f5f3ef',
   },
   {
-    id: 'w-bath-patio',
-    label: 'Tabique Baño Común / Patio de Luz',
-    group: 'interior',
-    x1: 3.95,
-    y1: 10.58,
-    x2: 5.85,
-    y2: 10.58,
-    thickness: TI,
-    height: H,
-    color: '#f5f3ef',
-  },
-  {
-    id: 'w-dorm2-master',
-    label: 'Tabique Dormitorio 2 / Dormitorio Principal',
+    id: 'w-small-patio',
+    label: 'Tabique Cuarto Pequeño / Patio Pequeño',
     group: 'interior',
     x1: 0.15,
-    y1: 11.71,
-    x2: 3.83,
-    y2: 11.71,
+    y1: 12.29,
+    x2: 2.3,
+    y2: 12.29,
     thickness: TI,
     height: H,
     color: '#f5f3ef',
   },
   {
-    id: 'w-patio-masterbath',
-    label: 'Tabique Patio de Luz / Baño Privado Accesible',
+    id: 'w-sala-patio',
+    label: 'Tabique Sala / Patio Pequeño (con Puerta y Ventana)',
     group: 'interior',
-    x1: 3.95,
-    y1: 12.74,
+    x1: 0.15,
+    y1: 9.22,
+    x2: 2.36,
+    y2: 9.22,
+    thickness: TI,
+    height: H,
+    color: '#f5f3ef',
+  },
+  {
+    id: 'w-bath-front',
+    label: 'Tabique Frontal Baño Común (Y=9.22)',
+    group: 'interior',
+    x1: 2.36,
+    y1: 9.22,
     x2: 5.85,
-    y2: 12.74,
+    y2: 9.22,
+    thickness: TI,
+    height: H,
+    color: '#f5f3ef',
+  },
+  {
+    id: 'w-bath-master',
+    label: 'Tabique Baño Común / Cuarto Grande y Baño Privado',
+    group: 'interior',
+    x1: 2.42,
+    y1: 10.64,
+    x2: 5.85,
+    y2: 10.64,
+    thickness: TI,
+    height: H,
+    color: '#f5f3ef',
+  },
+  {
+    id: 'w-privbath-side',
+    label: 'Tabique Lateral Baño Privado (Cuarto Grande)',
+    group: 'interior',
+    x1: 3.79,
+    y1: 10.64,
+    x2: 3.79,
+    y2: 12.11,
+    thickness: TI,
+    height: H,
+    color: '#f5f3ef',
+  },
+  {
+    id: 'w-privbath-top',
+    label: 'Tabique Superior Baño Privado (Cuarto Grande)',
+    group: 'interior',
+    x1: 3.79,
+    y1: 12.11,
+    x2: 5.85,
+    y2: 12.11,
     thickness: TI,
     height: H,
     color: '#f5f3ef',

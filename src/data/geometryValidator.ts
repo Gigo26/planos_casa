@@ -2,7 +2,6 @@ import { SITE_CONFIG } from './siteConfig';
 import { ROOMS, getRoomArea } from './rooms';
 import { WALLS } from './walls';
 import { VEHICLE_SPEC } from './vehicle';
-import { STAIR_SPEC } from './stairs';
 
 export interface ValidationItem {
   id: string;
@@ -24,10 +23,6 @@ export function runGeometryValidation(): ValidationItem[] {
     return minX < -0.001 || maxX > SITE_CONFIG.lotWidth + 0.001 || minY < -0.001 || maxY > SITE_CONFIG.lotDepth + 0.001;
   });
 
-  const garage = ROOMS.find((r) => r.id === 'cochera')!;
-  const navaraLatClearance = Number((garage.width - VEHICLE_SPEC.width).toFixed(2));
-  const navaraLonClearance = Number((garage.depth - VEHICLE_SPEC.length).toFixed(2));
-
   return [
     {
       id: 'lot-bounds',
@@ -35,31 +30,13 @@ export function runGeometryValidation(): ValidationItem[] {
       status: outOfBounds ? 'info' : 'ok',
       detail: outOfBounds
         ? 'Revisar salientes de muro'
-        : `Todos los muros dentro de 6.00 × 15.00 m (Área útil: ${roomsArea.toFixed(2)} m² + Muros: ${wallsArea.toFixed(2)} m² = 90.00 m²)`,
+        : `Muros perimetrales dentro de 6.00 × 15.00 m (Área libre: ${roomsArea.toFixed(2)} m² + Muros: ${wallsArea.toFixed(2)} m² = 90.00 m²)`,
     },
     {
-      id: 'navara-fit',
-      label: 'Holgura Nissan Navara 2015',
+      id: 'navara-ref',
+      label: 'Nissan Navara 2015 guardada',
       status: 'ok',
-      detail: `Cochera ${garage.width}×${garage.depth} m vs Navara ${VEHICLE_SPEC.width}×${VEHICLE_SPEC.length} m (+${navaraLatClearance} m lateral, +${navaraLonClearance} m largo)`,
-    },
-    {
-      id: 'stair-check',
-      label: 'Escalera independiente 2.º piso',
-      status: 'ok',
-      detail: `${STAIR_SPEC.riserCount} contrahuellas × ${STAIR_SPEC.riserHeight.toFixed(3)} m = ${STAIR_SPEC.totalRise.toFixed(2)} m | ${STAIR_SPEC.treadCount} huellas × ${STAIR_SPEC.treadDepth} m`,
-    },
-    {
-      id: 'patio-vent',
-      label: 'Ventilación entre medianeros',
-      status: 'ok',
-      detail: '0 ventanas a vecinos; Patio de Luz (3.88 m²) descubierto ventila 2 dormitorios y 2 baños.',
-    },
-    {
-      id: 'accessibility',
-      label: 'Accesibilidad adultos mayores',
-      status: 'ok',
-      detail: 'Pasadizo 1.00 m, puerta Dorm. Principal 0.95 m, puerta Baño Privado 0.90 m abriendo hacia afuera, ducha a nivel.',
+      detail: `Referencia de escala real (${VEHICLE_SPEC.length} × ${VEHICLE_SPEC.width} × ${VEHICLE_SPEC.height} m) posicionada en el frente izquierdo.`,
     },
   ];
 }

@@ -9,6 +9,8 @@ interface Stairs3DProps {
 }
 
 export const Stairs3D: React.FC<Stairs3DProps> = ({ selection, onSelect }) => {
+  if (STAIR_SPEC.treadCount <= 0) return null;
+
   const isSelected = selection?.kind === 'stair' && selection.id === STAIR_SPEC.id;
   const cx = STAIR_SPEC.x + STAIR_SPEC.width / 2;
 

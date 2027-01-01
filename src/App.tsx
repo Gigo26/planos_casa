@@ -27,7 +27,7 @@ const INITIAL_LAYERS: LayerVisibility = {
   hiddenWallIds: [],
   furniture: true,
   vehicle: true,
-  secondFloorRef: true,
+  secondFloorRef: false,
   dimensions2D: true,
   furniture2D: true,
   roomLabels2D: true,

@@ -142,17 +142,19 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                   <span className="room-dims">5.26 × 1.85 × 1.82 m</span>
                 </div>
               </button>
-              <button
-                type="button"
-                className={`room-item ${selection?.kind === 'stair' ? 'selected' : ''}`}
-                onClick={() => onSelect({ kind: 'stair', id: STAIR_SPEC.id })}
-              >
-                <ArrowUpRight size={15} className="item-icon" />
-                <div className="room-meta">
-                  <span className="room-name">Escalera Independiente</span>
-                  <span className="room-dims">16 pasos · +2.80 m</span>
-                </div>
-              </button>
+              {STAIR_SPEC.treadCount > 0 && (
+                <button
+                  type="button"
+                  className={`room-item ${selection?.kind === 'stair' ? 'selected' : ''}`}
+                  onClick={() => onSelect({ kind: 'stair', id: STAIR_SPEC.id })}
+                >
+                  <ArrowUpRight size={15} className="item-icon" />
+                  <div className="room-meta">
+                    <span className="room-name">Escalera Independiente</span>
+                    <span className="room-dims">{STAIR_SPEC.riserCount} pasos · +2.80 m</span>
+                  </div>
+                </button>
+              )}
             </div>
           </div>
         )}

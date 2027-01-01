@@ -210,52 +210,53 @@ export const Plan2DViewer: React.FC<Plan2DViewerProps> = ({ mode, layers, select
           );
         })}
 
-        {/* Escalera 2D con 15 huellas y flecha de subida */}
-        <g
-          style={{ cursor: 'pointer' }}
-          onClick={(e) => {
-            e.stopPropagation();
-            onSelect({ kind: 'stair', id: STAIR_SPEC.id });
-          }}
-        >
-          {Array.from({ length: STAIR_SPEC.treadCount }).map((_, i) => {
-            const yPos = STAIR_SPEC.yLandingEnd + i * STAIR_SPEC.treadDepth;
-            return (
-              <line
-                key={i}
-                x1={sx(STAIR_SPEC.x)}
-                y1={sy(yPos)}
-                x2={sx(STAIR_SPEC.x + STAIR_SPEC.width)}
-                y2={sy(yPos)}
-                stroke={selection?.kind === 'stair' ? '#0284c7' : '#475569'}
-                strokeWidth="1"
-              />
-            );
-          })}
-          {/* Línea de huella y flecha SUBE */}
-          <line
-            x1={sx(STAIR_SPEC.x + STAIR_SPEC.width / 2)}
-            y1={sy(STAIR_SPEC.yLandingEnd)}
-            x2={sx(STAIR_SPEC.x + STAIR_SPEC.width / 2)}
-            y2={sy(STAIR_SPEC.yStepsEnd)}
-            stroke="#0284c7"
-            strokeWidth="1.4"
-          />
-          <polygon
-            points={`${sx(STAIR_SPEC.x + STAIR_SPEC.width / 2)},${sy(STAIR_SPEC.yStepsEnd)} ${sx(STAIR_SPEC.x + STAIR_SPEC.width / 2) - 4},${sy(STAIR_SPEC.yStepsEnd) + 7} ${sx(STAIR_SPEC.x + STAIR_SPEC.width / 2) + 4},${sy(STAIR_SPEC.yStepsEnd) + 7}`}
-            fill="#0284c7"
-          />
-          <text
-            x={sx(STAIR_SPEC.x + STAIR_SPEC.width / 2)}
-            y={sy(STAIR_SPEC.yLandingEnd - 0.35)}
-            textAnchor="middle"
-            fill="#0284c7"
-            fontSize="7.5"
-            fontWeight="700"
+        {/* Escalera 2D (solo si está definida) */}
+        {STAIR_SPEC.treadCount > 0 && (
+          <g
+            style={{ cursor: 'pointer' }}
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelect({ kind: 'stair', id: STAIR_SPEC.id });
+            }}
           >
-            SUBE 16P
-          </text>
-        </g>
+            {Array.from({ length: STAIR_SPEC.treadCount }).map((_, i) => {
+              const yPos = STAIR_SPEC.yLandingEnd + i * STAIR_SPEC.treadDepth;
+              return (
+                <line
+                  key={i}
+                  x1={sx(STAIR_SPEC.x)}
+                  y1={sy(yPos)}
+                  x2={sx(STAIR_SPEC.x + STAIR_SPEC.width)}
+                  y2={sy(yPos)}
+                  stroke={selection?.kind === 'stair' ? '#0284c7' : '#475569'}
+                  strokeWidth="1"
+                />
+              );
+            })}
+            <line
+              x1={sx(STAIR_SPEC.x + STAIR_SPEC.width / 2)}
+              y1={sy(STAIR_SPEC.yLandingEnd)}
+              x2={sx(STAIR_SPEC.x + STAIR_SPEC.width / 2)}
+              y2={sy(STAIR_SPEC.yStepsEnd)}
+              stroke="#0284c7"
+              strokeWidth="1.4"
+            />
+            <polygon
+              points={`${sx(STAIR_SPEC.x + STAIR_SPEC.width / 2)},${sy(STAIR_SPEC.yStepsEnd)} ${sx(STAIR_SPEC.x + STAIR_SPEC.width / 2) - 4},${sy(STAIR_SPEC.yStepsEnd) + 7} ${sx(STAIR_SPEC.x + STAIR_SPEC.width / 2) + 4},${sy(STAIR_SPEC.yStepsEnd) + 7}`}
+              fill="#0284c7"
+            />
+            <text
+              x={sx(STAIR_SPEC.x + STAIR_SPEC.width / 2)}
+              y={sy(STAIR_SPEC.yLandingEnd - 0.35)}
+              textAnchor="middle"
+              fill="#0284c7"
+              fontSize="7.5"
+              fontWeight="700"
+            >
+              SUBE {STAIR_SPEC.riserCount}P
+            </text>
+          </g>
+        )}
 
         {/* Mobiliario 2D y Nissan Navara 2015 */}
         {showFurniture && (
@@ -325,20 +326,6 @@ export const Plan2DViewer: React.FC<Plan2DViewerProps> = ({ mode, layers, select
                 </text>
               </g>
             )}
-
-            {/* Círculo de giro accesible Ø1.20m en Baño Privado */}
-            <circle
-              cx={sx(4.55)}
-              cy={sy(13.45)}
-              r={0.6 * SCALE}
-              fill="none"
-              stroke="#0d9488"
-              strokeWidth="1"
-              strokeDasharray="4 3"
-            />
-            <text x={sx(4.55)} y={sy(13.45) + 3} textAnchor="middle" fill="#0f766e" fontSize="7" fontWeight="600">
-              Ø1.20m
-            </text>
 
             {/* Mobiliario individual */}
             {FURNITURE.filter((f) => f.type !== 'rug' && f.type !== 'kitchen-upper' && f.type !== 'hood').map((item) => {
@@ -604,10 +591,10 @@ export const Plan2DViewer: React.FC<Plan2DViewerProps> = ({ mode, layers, select
 
             {/* Cotas parciales eje izquierdo (Y) */}
             {[
-              { y0: 0.15, y1: 5.7, label: '5.55' },
-              { y0: 5.85, y1: 9.0, label: '3.15' },
-              { y0: 9.12, y1: 11.65, label: '2.53' },
-              { y0: 11.77, y1: 14.85, label: '3.08' },
+              { y0: 0.15, y1: 6.15, label: '6.00' },
+              { y0: 6.3, y1: 9.22, label: '2.92' },
+              { y0: 9.28, y1: 12.23, label: '2.95' },
+              { y0: 12.35, y1: 14.85, label: '2.50' },
             ].map((seg, i) => (
               <g key={i}>
                 <line x1={sx(-0.22)} y1={sy(seg.y0)} x2={sx(-0.22)} y2={sy(seg.y1)} stroke="#475569" strokeWidth="0.9" />
@@ -626,12 +613,11 @@ export const Plan2DViewer: React.FC<Plan2DViewerProps> = ({ mode, layers, select
 
             {/* Cotas parciales eje derecho (Y) */}
             {[
-              { y0: 0.15, y1: 2.25, label: '2.10' },
-              { y0: 2.25, y1: 5.85, label: '3.60' },
-              { y0: 5.85, y1: 9.0, label: '3.15' },
-              { y0: 9.12, y1: 10.52, label: '1.40' },
-              { y0: 10.64, y1: 12.68, label: '2.04' },
-              { y0: 12.8, y1: 14.85, label: '2.05' },
+              { y0: 0.15, y1: 1.65, label: '1.50' },
+              { y0: 1.65, y1: 5.65, label: '4.00' },
+              { y0: 6.3, y1: 9.22, label: '2.92' },
+              { y0: 9.28, y1: 10.58, label: '1.30' },
+              { y0: 10.7, y1: 14.85, label: '4.15' },
             ].map((seg, i) => (
               <g key={i}>
                 <line x1={sx(6.22)} y1={sy(seg.y0)} x2={sx(6.22)} y2={sy(seg.y1)} stroke="#475569" strokeWidth="0.9" />
@@ -650,8 +636,8 @@ export const Plan2DViewer: React.FC<Plan2DViewerProps> = ({ mode, layers, select
 
             {/* Cotas parciales superiores (X posterior) */}
             {[
-              { x0: 0.15, x1: 3.83, label: '3.68' },
-              { x0: 3.95, x1: 5.85, label: '1.90' },
+              { x0: 0.15, x1: 2.3, label: '2.15' },
+              { x0: 2.42, x1: 5.85, label: '3.43' },
             ].map((seg, i) => (
               <g key={i}>
                 <line x1={sx(seg.x0)} y1={sy(15.22)} x2={sx(seg.x1)} y2={sy(15.22)} stroke="#475569" strokeWidth="0.9" />

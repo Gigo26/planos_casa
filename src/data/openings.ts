@@ -1,239 +1,196 @@
 import { DoorDef, WindowDef } from '../types/architecture';
 
 /**
- * Puertas con vanos reales sobre los muros definidos en walls.ts.
- * El parámetro `offset` mide la distancia desde (x1, y1) del muro hasta el CENTRO del vano.
+ * Puertas y ventanas del bloque posterior (todas conectadas al Patio Pequeño).
+ * 0 ventanas hacia medianeros vecinos (X=0, X=6, Y=15).
  */
 export const DOORS: DoorDef[] = [
   {
     id: 'd-garage',
     tag: 'P0',
-    label: 'Portón Cochera Doble Hoja (Abre Hacia Afuera)',
+    label: 'Portón Cochera Amplio Doble Hoja (3.30 m)',
     wallId: 'w-facade',
-    offset: 1.575, // X = 0.25 .. 2.90
-    width: 2.65,
+    offset: 1.9, // X = 0.25 .. 3.55 (3.30 m libre, +0.50 m más amplio)
+    width: 3.3,
     height: 2.35,
     kind: 'garage',
-    swingSign: -1, // abre hacia afuera (-Y / calle)
+    swingSign: -1,
     hingeSide: -1,
     roomIds: ['cochera'],
-    notes: 'Portón vehicular cerrado de 2 hojas sólidas batientes hacia afuera (2.65 × 2.35 m) para Nissan Navara 2015.',
+    notes: 'Portón vehicular sólido de 2 hojas abriendo hacia afuera (3.30 × 2.35 m), ampliado +0.50 m para maniobra súper cómoda de la Nissan Navara 2015.',
   },
   {
     id: 'd-main',
-    tag: 'P1',
-    label: 'Puerta Principal Única de Fachada (Accesible)',
+    tag: 'P7',
+    label: 'Puerta Principal Amplia de Fachada (1.20 m)',
     wallId: 'w-facade',
-    offset: 3.85, // X = 3.35 .. 4.35
-    width: 1.0,
+    offset: 5.03, // X = 4.43 .. 5.63 (1.20 m libre, alineada con el acceso a la escalera)
+    width: 1.2,
     height: 2.2,
     kind: 'entry',
-    swingSign: 1, // abre hacia adentro (+Y) al hall abierto
-    hingeSide: -1, // bisagra en el lado izquierdo (X=3.35)
-    roomIds: ['galeria', 'escalera'],
-    notes: 'Única puerta principal moderna (1.00 × 2.20 m) con acceso directo al espacio abierto de ingreso y escalera con pasamano.',
+    swingSign: 1, // abre hacia adentro (+Y) hasta Y=1.35 m, dejando 0.30 m libres antes de la escalera (Y=1.65 m)
+    hingeSide: 1, // bisagra a la derecha (X=5.63) abriendo pegada a la pared derecha
+    roomIds: ['zona-frontal-derecha'],
+    notes: 'Puerta principal amplia de 1.20 × 2.20 m con la ventana esmerilada V0 ubicada entre el portón y la puerta.',
   },
   {
-    id: 'd-garage-interior',
-    tag: 'P7',
-    label: 'Puerta de Conexión Interior ↔ Cochera / Exterior',
-    wallId: 'w-garage-side',
-    offset: 4.55, // muro inicia Y=0.15 -> centro Y=4.70 (4.275..5.125)
+    id: 'd-small-room',
+    tag: 'P1',
+    label: 'Puerta Cuarto Pequeño → Patio Pequeño',
+    wallId: 'w-small-patio',
+    offset: 0.47, // muro inicia X=0.15 -> centro X=0.62 (0.22..1.02)
+    width: 0.8,
+    height: 2.1,
+    kind: 'interior',
+    swingSign: 1, // abre hacia adentro del Cuarto Pequeño (+Y)
+    hingeSide: -1,
+    roomIds: ['cuarto-pequeno', 'patio-pequeno'],
+    notes: 'Puerta de 0.80 m del Cuarto Pequeño abriendo directamente hacia el Patio Pequeño.',
+  },
+  {
+    id: 'd-big-room',
+    tag: 'P2',
+    label: 'Puerta Cuarto Grande ← Patio Pequeño',
+    wallId: 'w-rear-center',
+    offset: 2.0, // muro inicia Y=9.22 -> centro Y=11.22 (10.795..11.645)
     width: 0.85,
     height: 2.15,
-    kind: 'interior',
-    swingSign: -1, // en muro que sube en +Y, normal (-1,0) es -X; swingSign -1 abre hacia +X (galería interior) sin tocar la Navara
-    hingeSide: -1,
-    roomIds: ['cochera', 'galeria'],
-    notes: 'Puerta directa de 0.85 × 2.15 m entre la galería interior y la cochera para salir hacia el exterior; abre hacia la galería para no interferir con la Nissan Navara.',
-  },
-  {
-    id: 'd-understair-bath',
-    tag: 'P2',
-    label: 'Puerta Baño de Visitas bajo Escalera',
-    wallId: 'w-understair-side',
-    offset: 1.15, // muro inicia en Y=4.23 -> centro Y=5.38 (5.03..5.73, altura libre 2.15..2.55 m)
-    width: 0.7,
-    height: 2.0,
-    kind: 'interior',
-    swingSign: -1, // abre hacia afuera (-X) para no quitar espacio interior al medio baño
-    hingeSide: 1,
-    roomIds: ['galeria', 'bano-visitas'],
-    notes: 'Puerta de 0.70 × 2.00 m ubicada bajo el tramo más alto de la escalera, alineada con la cochera y abriendo hacia afuera.',
-  },
-  {
-    id: 'd-social-entry',
-    tag: 'P8',
-    label: 'Puerta de Ingreso a Sala / Comedor / Cocina',
-    wallId: 'w-hall-social',
-    offset: 0.65, // muro inicia X=3.15 -> centro X=3.80 (3.30..4.30)
-    width: 1.0,
-    height: 2.15,
     kind: 'accessible',
-    swingSign: 1, // abre hacia adentro (+Y) hacia la zona social
-    hingeSide: -1, // bisagra a la izquierda (X=3.30) dejando paso libre al comedor
-    roomIds: ['galeria', 'sala', 'cocina-comedor'],
-    notes: 'Puerta interior accesible de 1.00 × 2.15 m que separa el hall/escalera del 2.º piso respecto a la sala, comedor y cocina del 1.º piso.',
+    swingSign: -1, // muro sube en +Y, normal es -X -> swingSign -1 abre hacia +X (adentro Cuarto Grande)
+    hingeSide: -1,
+    roomIds: ['patio-pequeno', 'cuarto-grande'],
+    notes: 'Puerta de 0.85 m desde el Patio Pequeño hacia el Cuarto Grande, libre del armario corredizo.',
   },
   {
     id: 'd-common-bath',
     tag: 'P3',
-    label: 'Puerta Baño Común Completo',
-    wallId: 'w-social-private',
-    offset: 3.25, // muro inicia en X=1.15 -> centro X=4.40 (4.025..4.775)
+    label: 'Puerta Baño Común ← Patio Pequeño',
+    wallId: 'w-rear-center',
+    offset: 0.56, // muro inicia Y=9.22 -> centro Y=9.78 (9.405..10.155)
     width: 0.75,
     height: 2.1,
     kind: 'interior',
-    swingSign: 1, // abre hacia adentro del baño (+Y)
-    hingeSide: -1, // bisagra izquierda (X=4.025)
-    roomIds: ['cocina-comedor', 'bano-comun'],
-    notes: 'Acceso discreto al baño común desde el remate del comedor sin abrir hacia la mesa.',
+    swingSign: -1, // abre hacia +X (adentro del Baño Común)
+    hingeSide: 1,
+    roomIds: ['patio-pequeno', 'bano-comun'],
+    notes: 'Puerta de 0.75 m al Baño Común Completo (ducha, lavamanos e inodoro), justo al costado de la puerta del Cuarto Grande.',
   },
   {
-    id: 'd-dorm2',
-    tag: 'P4',
-    label: 'Puerta Segundo Dormitorio',
-    wallId: 'w-hall-dorm2',
-    offset: 0.65, // muro inicia en Y=9.12 -> centro Y=9.77 (9.345..10.195)
-    width: 0.85,
-    height: 2.1,
-    kind: 'interior',
-    swingSign: 1, // abre hacia adentro del Dormitorio 2 (+X)
-    hingeSide: -1, // bisagra hacia Y=9.345
-    roomIds: ['pasadizo', 'dormitorio-2'],
-    notes: 'Apertura limpia hacia el interior del Dormitorio 2 sin interferir con la cama ni el armario.',
-  },
-  {
-    id: 'd-master',
-    tag: 'P5',
-    label: 'Puerta Dormitorio Principal (Accesible)',
-    wallId: 'w-dorm2-master',
-    offset: 0.525, // muro inicia en X=0.15 -> centro X=0.675 (0.20..1.15)
+    id: 'd-comedor-entry',
+    tag: 'P6',
+    label: 'Puerta de Ingreso Directo al Comedor',
+    wallId: 'w-garage-back',
+    offset: 3.65, // muro inicia X=0.15 -> centro X=3.80 (3.325..4.275), alineada directo con el Comedor
     width: 0.95,
     height: 2.15,
     kind: 'accessible',
-    swingSign: 1, // abre hacia adentro del Dormitorio Principal (+Y)
-    hingeSide: -1, // bisagra contra muro izquierdo X=0.20
-    roomIds: ['pasadizo', 'dormitorio-principal'],
-    notes: 'Puerta de 0.95 m de paso libre al remate del pasadizo de 1.00 m para fácil acceso de personas mayores.',
+    swingSign: 1, // abre hacia adentro (+Y) directo al comedor sin tocar la mesa
+    hingeSide: -1,
+    roomIds: ['zona-frontal-derecha', 'zona-media-libre'],
+    notes: 'Puerta de 0.95 × 2.15 m que conecta directamente la zona delantera/cochera con el Comedor.',
   },
   {
-    id: 'd-master-bath',
-    tag: 'P6',
-    label: 'Puerta Baño Privado Accesible',
-    wallId: 'w-dorms-service',
-    offset: 4.35, // muro inicia en Y=9.12 -> centro Y=13.47 (13.02..13.92)
-    width: 0.9,
+    id: 'd-sala-patio',
+    tag: 'P5',
+    label: 'Puerta Sala ↔ Patio Pequeño',
+    wallId: 'w-sala-patio',
+    offset: 1.55, // muro inicia X=0.15 -> centro X=1.70 (1.225..2.175)
+    width: 0.95,
+    height: 2.15,
+    kind: 'accessible',
+    swingSign: 1, // abre hacia el Patio Pequeño (+Y) para no estorbar el mobiliario de la sala
+    hingeSide: 1,
+    roomIds: ['zona-media-libre', 'patio-pequeno'],
+    notes: 'Puerta de 0.95 m que conecta directamente la Sala con el Patio Pequeño y los dormitorios/baño común.',
+  },
+  {
+    id: 'd-priv-bath',
+    tag: 'P4',
+    label: 'Puerta Baño Privado (Lado Derecho)',
+    wallId: 'w-privbath-top',
+    offset: 1.635, // muro inicia X=3.79 -> centro X=5.425 (5.05..5.80, pegada a pared derecha)
+    width: 0.75,
     height: 2.1,
     kind: 'accessible',
-    swingSign: -1, // ABRE HACIA AFUERA (-X, hacia dormitorio) por accesibilidad y asistencia!
-    hingeSide: -1, // bisagra hacia Y=13.02
-    roomIds: ['dormitorio-principal', 'bano-privado'],
-    notes: 'Puerta de 0.90 m abriendo hacia afuera (hacia el dormitorio) para permitir asistencia inmediata en emergencias.',
+    swingSign: -1, // abre hacia adentro del baño (-Y) pegada a la pared derecha sin tocar el lavamanos
+    hingeSide: 1, // bisagra en pared derecha (X=5.80)
+    roomIds: ['cuarto-grande', 'bano-privado'],
+    notes: 'Puerta de 0.75 m ubicada del lado derecho del Baño Privado: al entrar se ve de frente el lavamanos, al costado el water y al fondo la ducha.',
   },
 ];
 
-/**
- * Ventanas con vanos reales sobre muros.
- * CERO ventanas hacia medianeros (X=0, X=6, Y=15).
- */
 export const WINDOWS: WindowDef[] = [
   {
     id: 'v-facade-slim-1',
-    tag: 'V0a',
-    label: 'Ventana Vertical Esmerilada Izq. (Fachada)',
+    tag: 'V0',
+    label: 'Ventana Vertical Esmerilada (Entre Portón y Puerta)',
     wallId: 'w-facade',
-    offset: 4.8, // X = 4.62 .. 4.98
-    width: 0.36,
+    offset: 3.99, // X = 3.80 .. 4.18 (exactamente entre el portón P0 y la puerta P7)
+    width: 0.38,
     sillHeight: 0.25,
     height: 1.95,
     frosted: true,
-    roomIds: ['galeria', 'escalera'],
-    notes: 'Ventana vertical delgada de vidrio pavonado/esmerilado con marco negro minimalista.',
-  },
-  {
-    id: 'v-facade-slim-2',
-    tag: 'V0b',
-    label: 'Ventana Vertical Esmerilada Der. (Fachada)',
-    wallId: 'w-facade',
-    offset: 5.4, // X = 5.22 .. 5.58
-    width: 0.36,
-    sillHeight: 0.25,
-    height: 1.95,
-    frosted: true,
-    roomIds: ['galeria', 'escalera'],
-    notes: 'Ventana vertical delgada de vidrio pavonado/esmerilado con marco negro minimalista.',
-  },
-  {
-    id: 'v-garage-gallery',
-    tag: 'V1',
-    label: 'Ventana Amplia Cochera / Galería',
-    wallId: 'w-garage-side',
-    offset: 1.85, // muro inicia Y=0.15 -> centro Y=2.00 (1.10..2.90)
-    width: 1.8,
-    sillHeight: 0.55,
-    height: 1.7,
-    roomIds: ['cochera', 'galeria'],
-    notes: 'Ventana amplia hacia la cochera (alféizar bajo de 0.55 m × 1.70 m de alto) para mayor iluminación y amplitud visual.',
+    roomIds: ['zona-frontal-derecha'],
+    notes: 'Ventana vertical delgada de vidrio esmerilado ubicada entre el portón de cochera P0 y la puerta principal P7.',
   },
   {
     id: 'v-garage-sala',
-    tag: 'V2',
-    label: 'Ventana Amplia Cochera / Sala',
+    tag: 'V5',
+    label: 'Ventana Grande Cochera ↔ Sala',
     wallId: 'w-garage-back',
-    offset: 1.425, // muro inicia X=0.15 -> centro X=1.575 (0.625..2.525)
-    width: 1.9,
+    offset: 1.45, // muro inicia X=0.15 -> centro X=1.60 (0.40..2.80 m)
+    width: 2.4,
+    sillHeight: 0.75,
+    height: 1.5,
+    roomIds: ['cochera', 'zona-media-libre'],
+    notes: 'Ventana panorámica amplia (2.40 × 1.50 m, alféizar 0.75 m) que conecta visualmente la Sala con la Cochera.',
+  },
+  {
+    id: 'v-sala-patio',
+    tag: 'V4',
+    label: 'Ventana Sala → Patio Pequeño',
+    wallId: 'w-sala-patio',
+    offset: 0.55, // muro inicia X=0.15 -> centro X=0.70 (0.275..1.125)
+    width: 0.85,
     sillHeight: 0.85,
-    height: 1.4,
-    roomIds: ['cochera', 'sala'],
-    notes: 'Ventana amplia hacia la cochera (1.90 × 1.40 m, alféizar 0.85 m) sobre el mueble bajo de TV.',
+    height: 1.35,
+    roomIds: ['zona-media-libre', 'patio-pequeno'],
+    notes: 'Ventana junto a la puerta P5 para iluminar y ventilar naturalmente la sala desde el Patio Pequeño.',
+  },
+  {
+    id: 'v-small-room',
+    tag: 'V1',
+    label: 'Ventana Cuarto Pequeño → Patio Pequeño',
+    wallId: 'w-small-patio',
+    offset: 1.55, // muro inicia X=0.15 -> centro X=1.70 (1.25..2.15)
+    width: 0.9,
+    sillHeight: 1.0,
+    height: 1.25,
+    roomIds: ['cuarto-pequeno', 'patio-pequeno'],
+    notes: 'Iluminación y ventilación natural directa al Patio Pequeño.',
+  },
+  {
+    id: 'v-big-room',
+    tag: 'V2',
+    label: 'Tragaluz / Ventana Alta Cuarto Grande → Patio',
+    wallId: 'w-rear-center',
+    offset: 2.0, // sobre la puerta P2 (Y=10.79..11.65) para dejar muro libre al ropero
+    width: 0.85,
+    sillHeight: 2.18,
+    height: 0.32,
+    roomIds: ['cuarto-grande', 'patio-pequeno'],
+    notes: 'Ventana alta sobre la puerta P2 hacia el Patio Pequeño para iluminar y ventilar sin chocar con el ropero.',
   },
   {
     id: 'v-common-bath',
     tag: 'V3',
-    label: 'Ventana Alta Baño Común → Patio de Luz',
-    wallId: 'w-bath-patio',
-    offset: 0.95, // muro inicia X=3.95 -> centro X=4.90 (4.45..5.35)
-    width: 0.9,
+    label: 'Ventana Alta Baño Común → Patio Pequeño',
+    wallId: 'w-rear-center',
+    offset: 1.16, // muro inicia Y=9.22 -> centro Y=10.38 (10.18..10.58)
+    width: 0.4,
     sillHeight: 1.65,
-    height: 0.6,
-    roomIds: ['bano-comun', 'patio-luz'],
-    notes: 'Ventilación natural directa hacia el Patio de Luz a cielo abierto.',
-  },
-  {
-    id: 'v-dorm2',
-    tag: 'V4',
-    label: 'Ventana Dormitorio 2 → Patio de Luz',
-    wallId: 'w-dorms-service',
-    offset: 2.02, // muro inicia Y=9.12 -> centro Y=11.14 (10.64..11.64)
-    width: 0.95,
-    sillHeight: 1.0,
-    height: 1.25,
-    roomIds: ['dormitorio-2', 'patio-luz'],
-    notes: 'Iluminación y ventilación natural directa al Patio de Luz.',
-  },
-  {
-    id: 'v-master',
-    tag: 'V5',
-    label: 'Ventana Dormitorio Principal → Patio de Luz',
-    wallId: 'w-dorms-service',
-    offset: 3.1, // muro inicia Y=9.12 -> centro Y=12.22 (11.77..12.67)
-    width: 0.85,
-    sillHeight: 0.95,
-    height: 1.3,
-    roomIds: ['dormitorio-principal', 'patio-luz'],
-    notes: 'Iluminación y ventilación natural directa y silenciosa al Patio de Luz.',
-  },
-  {
-    id: 'v-master-bath',
-    tag: 'V6',
-    label: 'Ventana Alta Baño Privado → Patio de Luz',
-    wallId: 'w-patio-masterbath',
-    offset: 0.95, // muro inicia X=3.95 -> centro X=4.90 (4.425..5.375)
-    width: 0.95,
-    sillHeight: 1.65,
-    height: 0.6,
-    roomIds: ['bano-privado', 'patio-luz'],
-    notes: 'Ventilación natural directa hacia el Patio de Luz.',
+    height: 0.55,
+    roomIds: ['bano-comun', 'patio-pequeno'],
+    notes: 'Ventilación natural alta directa al Patio Pequeño.',
   },
 ];
